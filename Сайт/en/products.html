@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products — JSC Liskisahar</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="products" data-root="../" data-lang="en">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <span class="logo__mark" aria-hidden="true">ЛС</span>
+          <span>Liskisahar</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html" data-nav="index">Home</a></li>
+            <li><a href="products.html" data-nav="products">Products</a></li>
+            <li><a href="about.html" data-nav="about">About</a></li>
+            <li><a href="clients.html" data-nav="clients">Clients</a></li>
+            <li><a href="vacancies.html" data-nav="vacancies">Careers</a></li>
+            <li><a href="news.html" data-nav="news">News</a></li>
+            <li><a href="contacts.html" data-nav="contacts">Contacts</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="../products.html" class="btn btn--ghost btn--lang" hreflang="ru">RU</a>
+          <button type="button" class="btn btn--primary js-open-feedback">Feedback</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--alt">
+        <div class="container">
+          <h1 class="section__title">Products</h1>
+          <p>
+            JSC Liskisahar produces sugar and co-products for confectionery, HoReCa, and retail. Below are core catalogue
+            items.
+          </p>
+          <div class="product-grid" style="margin-top: 2rem">
+            <article class="card product-card">
+              <div class="placeholder-img" role="img" aria-label="Product photo">Photo: white crystal sugar</div>
+              <h2>White crystal sugar</h2>
+              <p>
+                Granulated sugar for households, beverages, and food manufacturing: even crystal size and high solubility.
+              </p>
+              <p class="meta"><strong>Packing:</strong> 50 kg bags, FIBC 850–1000 kg; PE bags by agreement.</p>
+            </article>
+            <article class="card product-card">
+              <div class="placeholder-img" role="img" aria-label="Product photo">Photo: icing sugar</div>
+              <h2>Icing (powdered) sugar</h2>
+              <p>
+                Fine grind for confectionery, coatings, and creams; homogeneous texture in finished goods.
+              </p>
+              <p class="meta"><strong>Packing:</strong> 25–50 kg bags; bulk for toll processors.</p>
+            </article>
+            <article class="card product-card">
+              <div class="placeholder-img" role="img" aria-label="Product photo">Photo: lump sugar</div>
+              <h2>Lump sugar</h2>
+              <p>
+                Pressed shapes for HoReCa and retail portioning; stable geometry during distribution.
+              </p>
+              <p class="meta"><strong>Packing:</strong> 1 kg cartons, palletized multipacks.</p>
+            </article>
+            <article class="card product-card">
+              <div class="placeholder-img" role="img" aria-label="Product photo">Photo: molasses</div>
+              <h2>Molasses</h2>
+              <p>
+                Sugar production co-product for feed and industrial customers — yeast, ethanol, and other contracts as
+                agreed.
+              </p>
+              <p class="meta"><strong>Shipment:</strong> road and rail tankers, net per bill of lading.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="vacancies.html">Careers</a></li>
+              <li><a href="news.html">News</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contacts</h3>
+            <p>
+              1 Zavodskaya St., Liski<br />
+              <a href="tel:+74739100000">+7 (47391) 0-00-00</a><br />
+              <a href="mailto:info@liskisahar.example">info@liskisahar.example</a>
+            </p>
+          </div>
+        </div>
+        <p class="footer-copy">© JSC Liskisahar, <span id="year"></span>. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

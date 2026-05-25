@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacts — JSC Liskisahar</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="contacts" data-root="../" data-lang="en">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <span class="logo__mark" aria-hidden="true">ЛС</span>
+          <span>Liskisahar</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html" data-nav="index">Home</a></li>
+            <li><a href="products.html" data-nav="products">Products</a></li>
+            <li><a href="about.html" data-nav="about">About</a></li>
+            <li><a href="clients.html" data-nav="clients">Clients</a></li>
+            <li><a href="vacancies.html" data-nav="vacancies">Careers</a></li>
+            <li><a href="news.html" data-nav="news">News</a></li>
+            <li><a href="contacts.html" data-nav="contacts">Contacts</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="../contacts.html" class="btn btn--ghost btn--lang" hreflang="ru">RU</a>
+          <button type="button" class="btn btn--primary js-open-feedback">Feedback</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--alt">
+        <div class="container">
+          <h1 class="section__title">Contacts</h1>
+
+          <div class="contact-grid">
+            <div>
+              <dl class="contact-list">
+                <dt>Address</dt>
+                <dd>1 Zavodskaya St., Liski, Voronezh Oblast, 396051, Russia</dd>
+                <dt>Phone</dt>
+                <dd><a href="tel:+74739100000">+7 (47391) 0-00-00</a> (sample switchboard)</dd>
+                <dt>Email</dt>
+                <dd><a href="mailto:info@liskisahar.example">info@liskisahar.example</a></dd>
+                <dt>Office hours</dt>
+                <dd>Mon–Fri, 09:00–18:00</dd>
+              </dl>
+            </div>
+            <div>
+              <h2 class="section__title" style="font-size: 1.15rem">Directions</h2>
+              <iframe
+                class="map-embed"
+                title="Map placeholder"
+                srcdoc="<!DOCTYPE html><html><body style='margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#e8e4de;font-family:system-ui,sans-serif;color:#666;font-size:14px;text-align:center;padding:1rem;'>Interactive map disabled in demo (placeholder). Address: 1 Zavodskaya St., Liski.</body></html>"
+              ></iframe>
+            </div>
+          </div>
+
+          <div style="margin-top: 2.5rem">
+            <h2 class="section__title" style="font-size: 1.25rem">Feedback form</h2>
+            <p class="meta">Same fields as the header modal — submissions are stored locally in your browser.</p>
+            <form id="contact-page-form" class="card" style="margin-top: 1rem; max-width: 520px" novalidate>
+              <div class="form-grid">
+                <label>
+                  Name <span aria-hidden="true">*</span>
+                  <input type="text" name="name" autocomplete="name" required minlength="2" />
+                  <span class="field-error hidden" data-error-for="name"></span>
+                </label>
+                <label>
+                  Email <span aria-hidden="true">*</span>
+                  <input type="email" name="email" autocomplete="email" required />
+                  <span class="field-error hidden" data-error-for="email"></span>
+                </label>
+                <label>
+                  Phone
+                  <input type="tel" name="phone" autocomplete="tel" />
+                  <span class="field-error hidden" data-error-for="phone"></span>
+                </label>
+                <label>
+                  Question / vacancy topic <span aria-hidden="true">*</span>
+                  <textarea name="message" required minlength="10"></textarea>
+                  <span class="field-error hidden" data-error-for="message"></span>
+                </label>
+              </div>
+              <button type="submit" class="btn btn--primary" style="margin-top: 1rem">Submit</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="vacancies.html">Careers</a></li>
+              <li><a href="news.html">News</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contacts</h3>
+            <p>
+              1 Zavodskaya St., Liski<br />
+              <a href="tel:+74739100000">+7 (47391) 0-00-00</a><br />
+              <a href="mailto:info@liskisahar.example">info@liskisahar.example</a>
+            </p>
+          </div>
+        </div>
+        <p class="footer-copy">© JSC Liskisahar, <span id="year"></span>. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>

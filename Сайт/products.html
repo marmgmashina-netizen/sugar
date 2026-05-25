@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Продукция — АО «Лискисахар»</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* Стили для продукции */
+    .product-img {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 1rem auto;
+      background: linear-gradient(145deg, #f0ece7, #e8e2db);
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      transition: var(--transition);
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+    .product-card {
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .product-card p {
+      flex-grow: 1;
+      color: var(--color-muted);
+    }
+    .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin: 0.5rem 0;
+    }
+    .order-btn {
+      margin-top: 1rem;
+      width: 100%;
+    }
+
+    /* Стили для сертификатов */
+    .certificates-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .cert-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: var(--transition);
+      cursor: pointer;
+      border: 1px solid var(--color-border);
+    }
+    .cert-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .cert-icon {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+    .cert-title {
+      font-weight: 600;
+      margin: 0.5rem 0;
+    }
+    .cert-desc {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .cert-badge {
+      display: inline-block;
+      background: rgba(192,57,43,0.1);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Стили для отзывов */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .review-card {
+      background: white;
+      border-radius: 28px;
+      padding: 1.8rem;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition);
+    }
+    .review-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-xl);
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .review-avatar {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+    }
+    .review-info h4 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    .review-company {
+      font-size: 0.75rem;
+      color: var(--color-muted);
+    }
+    .stars {
+      color: var(--color-accent);
+      letter-spacing: 2px;
+      margin: 0.5rem 0;
+    }
+    .review-text {
+      color: var(--color-muted);
+      line-height: 1.5;
+      font-style: italic;
+    }
+    .review-date {
+      font-size: 0.7rem;
+      color: var(--color-muted);
+      margin-top: 1rem;
+      text-align: right;
+    }
+
+    /* Модалка для сертификатов */
+    .cert-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.8);
+      backdrop-filter: blur(8px);
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cert-modal-overlay.hidden {
+      display: none;
+    }
+    .cert-modal {
+      background: white;
+      border-radius: 32px;
+      max-width: 500px;
+      width: 90%;
+      padding: 2rem;
+      text-align: center;
+      animation: modalSlide 0.3s ease;
+    }
+    .cert-modal img {
+      max-width: 100%;
+      border-radius: 20px;
+      margin: 1rem 0;
+    }
+
+    /* Модалка заказа */
+    .order-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .order-modal-overlay.hidden,
+    .cert-modal-overlay.hidden {
+      display: none;
+    }
+    .order-modal {
+      background: white;
+      border-radius: 32px;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.8rem;
+      animation: modalSlide 0.3s ease;
+    }
+    .counter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1rem 0;
+    }
+    .counter-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: var(--color-primary);
+      color: white;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .counter-btn:hover {
+      background: var(--color-primary-dark);
+    }
+    .counter-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      min-width: 60px;
+      text-align: center;
+    }
+    .order-total {
+      background: #f0ede8;
+      border-radius: 20px;
+      padding: 0.8rem;
+      text-align: center;
+      margin: 1rem 0;
+      font-weight: 700;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      font-family: inherit;
+    }
+    .modal-footer-note {
+      font-size: 0.7rem;
+      text-align: center;
+      color: var(--color-muted);
+      margin-top: 1rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--color-border);
+    }
+    @keyframes modalSlide {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body data-page="products" data-lang="ru">
+
+  <!-- ==================== ШАПКА ==================== -->
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="index.html">
+        <span class="logo__mark">ЛС</span>
+        <span>Лискисахар</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false">☰ Меню</button>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="index.html" data-nav="index">Главная</a></li>
+          <li><a href="products.html" data-nav="products">Продукция</a></li>
+          <li><a href="about.html" data-nav="about">О заводе</a></li>
+          <li><a href="clients.html" data-nav="clients">Клиенты</a></li>
+          <li><a href="vacancies.html" data-nav="vacancies">Вакансии</a></li>
+          <li><a href="news.html" data-nav="news">Новости</a></li>
+          <li><a href="contacts.html" data-nav="contacts">Контакты</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="en/products.html" class="btn btn--ghost">EN</a>
+        <button class="btn btn--primary js-open-feedback">✉️ Обратная связь</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+  <main>
+    <!-- Продукция -->
+    <section class="section section--alt">
+      <div class="container">
+        <h1 class="section-title"><span>Наша продукция</span></h1>
+        <p style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto; color: var(--color-muted);">
+          АО «Лискисахар» выпускает качественную продукцию для пищевой промышленности, сельского хозяйства и экспорта.
+        </p>
+
+        <div class="product-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+          
+          <div class="card product-card">
+           <div class="product-img">
+
+<img src="images/gom.jpg" alt="Сахарный песок" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+
+  </div>
+
+
+
+            <h3>Сахарный песок</h3>
+            <p>Белый кристаллический сахар высшего сорта. Идеален для кондитерских фабрик, напитков и розничных сетей.</p>
+            <div class="price">45 ₽ / кг</div>
+            <button class="btn btn--primary order-btn" data-product="Сахарный песок" data-price="45">📦 Заказать</button>
+          </div>
+
+          <div class="card product-card">
+           <div class="product-img">
+
+<img src="images/gom.jpg" alt="Сахарный песок" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+
+  </div>
+
+            <h3>Жом свекловичный</h3>
+            <p>Гранулированный и рассыпной жом — ценный корм для КРС. Высокое содержание клетчатки.</p>
+            <div class="price">8 ₽ / кг</div>
+            <button class="btn btn--primary order-btn" data-product="Жом свекловичный" data-price="8">📦 Заказать</button>
+          </div>
+
+          <div class="card product-card">
+            <div class="product-img">
+
+<img src="images/patoka.jpg" alt="Сахарный песок" style="width: 50px; height: 50px; object-fit: cover; border-radius: 16px;">
+
+  </div>
+
+            <h3>Патока (меласса)</h3>
+            <p>Патока кормовая и техническая. Используется в животноводстве, производстве дрожжей, биоэтанола.</p>
+            <div class="price">12 ₽ / кг</div>
+            <button class="btn btn--primary order-btn" data-product="Патока (меласса)" data-price="12">📦 Заказать</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== СЕРТИФИКАТЫ КАЧЕСТВА ==================== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title"><span>🏅 Сертификаты качества</span></h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 2rem auto; color: var(--color-muted);">
+          Вся продукция сертифицирована и соответствует международным стандартам
+        </p>
+
+        <div class="certificates-grid">
+          <div class="cert-card" data-cert="iso">
+            <div class="cert-icon">📄</div>
+            <div class="cert-title">ISO 22000:2018</div>
+            <div class="cert-desc">Система менеджмента безопасности пищевой продукции</div>
+            <span class="cert-badge">действителен до 2028</span>
+          </div>
+          <div class="cert-card" data-cert="gost">
+            <div class="cert-icon">📜</div>
+            <div class="cert-title">ГОСТ 33222-2015</div>
+            <div class="cert-desc">Сахар белый. Технические условия</div>
+            <span class="cert-badge">соответствие подтверждено</span>
+          </div>
+          <div class="cert-card" data-cert="haccp">
+            <div class="cert-icon">✅</div>
+            <div class="cert-title">ХАССП</div>
+            <div class="cert-desc">Система анализа рисков и критических контрольных точек</div>
+            <span class="cert-badge">международный стандарт</span>
+          </div>
+          <div class="cert-card" data-cert="organic">
+            <div class="cert-icon">🌱</div>
+            <div class="cert-title">Экологический сертификат</div>
+            <div class="cert-desc">Продукция безопасна для окружающей среды</div>
+            <span class="cert-badge">эко-стандарт</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ОТЗЫВЫ ПОКУПАТЕЛЕЙ ==================== -->
+    <section class="section section--alt">
+      <div class="container">
+        <h2 class="section-title"><span>⭐ Отзывы наших клиентов</span></h2>
+        <p style="text-align: center; max-width: 600px; margin: 0 auto 2rem auto; color: var(--color-muted);">
+          Более 200 довольных партнёров по всей России и СНГ
+        </p>
+
+        <div class="reviews-grid">
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">А</div>
+              <div class="review-info">
+                <h4>Анна Смирнова</h4>
+                <div class="review-company">Кондитерская фабрика «Сладкая жизнь»</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Сотрудничаем с Лискисахаром более 5 лет. Сахар стабильно высокого качества, кристалл ровный, цвет белый. Отгрузки всегда вовремя. Рекомендуем!»</p>
+            <div class="review-date">февраль 2026</div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">М</div>
+              <div class="review-info">
+                <h4>Марат Каримов</h4>
+                <div class="review-company">ТОО «Хлебпром», Казахстан</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Отличный поставщик! Жом свекловичный используем для откорма КРС. Питательная ценность высокая, животные набирают вес отлично. Логистика налажена.»</p>
+            <div class="review-date">январь 2026</div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">Е</div>
+              <div class="review-info">
+                <h4>Елена Васнецова</h4>
+                <div class="review-company">Coca-Cola HBC Россия</div>
+              </div>
+            </div>
+            <div class="stars">★★★★★</div>
+            <p class="review-text">«Сотрудничаем с 2010 года. За всё время ни одного срыва контракта. Лаборатория завода подтверждает стабильные показатели качества. Надёжный партнёр.»</p>
+            <div class="review-date">декабрь 2025</div>
+          </div>
+
+          <div class="review-card">
+            <div class="review-header">
+              <div class="review-avatar">Д</div>
+              <div class="review-info">
+                <h4>Дмитрий Козловский</h4>
+                <div class="review-company">Сеть гипермаркетов «Лента»</div>
+              </div>
+            </div>
+            <div class="stars">★★★★☆</div>
+            <p class="review-text">«Сахарная пудра от Лискисахара — лучшая для наших кондитерских цехов. Тонкий помол, без комков. Единственное пожелание — расширить линейку фасовки.»</p>
+            <div class="review-date">ноябрь 2025</div>
+          </div>
+        </div>
+
+        <!-- Итоговая оценка -->
+        <div style="text-align: center; margin-top: 2rem;">
+          <div style="display: inline-block; background: white; border-radius: 999px; padding: 0.5rem 1.5rem; box-shadow: var(--shadow-sm);">
+            <span style="font-weight: 700;">★ 4.9 / 5</span> на основе 186 отзывов
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== МОДАЛКА ЗАКАЗА ==================== -->
+  <div id="orderModal" class="order-modal-overlay hidden">
+    <div class="order-modal">
+      <h2 style="margin-bottom: 0.5rem;">📦 Оформление заказа</h2>
+      <p id="orderProductName" style="color: var(--color-primary); font-weight: 600;"></p>
+      
+      <div class="counter">
+        <button class="counter-btn" id="decrementBtn">−</button>
+        <span class="counter-value" id="quantityValue">1</span>
+        <button class="counter-btn" id="incrementBtn">+</button>
+      </div>
+      
+      <div class="order-total" id="totalPrice">Итого: 45 ₽</div>
+      
+      <form id="orderForm">
+        <div class="form-group"><label>Ваше имя *</label><input type="text" id="orderName" required placeholder="Иван Петров"></div>
+        <div class="form-group"><label>Email *</label><input type="email" id="orderEmail" required placeholder="ivan@example.ru"></div>
+        <div class="form-group"><label>Телефон *</label><input type="tel" id="orderPhone" required placeholder="+7 (900) 123-45-67"></div>
+        <button type="submit" class="btn btn--primary" style="width: 100%;">✅ Оформить заказ</button>
+        <div class="modal-footer-note">📞 При получении Вашего заказа в течение часа с вами свяжется менеджер</div>
+      </form>
+      <button class="modal-close" style="position: absolute; top: 1rem; right: 1.5rem; background: none; border: none; font-size: 1.5rem; cursor: pointer;" onclick="closeOrderModal()">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==================== МОДАЛКА СЕРТИФИКАТОВ ==================== -->
+  <div id="certModal" class="cert-modal-overlay hidden">
+    <div class="cert-modal">
+      <h2 id="certModalTitle"></h2>
+      <div id="certModalImage"></div>
+      <p id="certModalDesc"></p>
+      <button class="btn btn--primary" onclick="closeCertModal()" style="margin-top: 1rem;">Закрыть</button>
+      <button class="modal-close" style="position: absolute; top: 1rem; right: 1.5rem; background: none; border: none; font-size: 1.5rem; cursor: pointer;" onclick="closeCertModal()">&times;</button>
+    </div>
+  </div>
+
+  <!-- ==================== ПОДВАЛ ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div><h3>О компании</h3><ul><li><a href="about.html">История</a></li><li><a href="vacancies.html">Карьера</a></li><li><a href="news.html">Новости</a></li></ul></div>
+        <div><h3>Продукция</h3><ul><li><a href="products.html">Сахарный песок</a></li><li><a href="products.html">Жом</a></li><li><a href="products.html">Патока</a></li></ul></div>
+        <div><h3>Контакты</h3><p>г. Лиски, ул. Заводская, 1<br><a href="tel:+74739100000">+7 (47391) 0-00-00</a><br><a href="mailto:info@liskisahar.ru">info@liskisahar.ru</a></p></div>
+        <div><h3>Соцсети</h3><ul><li><a href="#">Telegram</a></li><li><a href="#">ВКонтакте</a></li><li><a href="#">YouTube</a></li></ul></div>
+      </div>
+      <div class="footer-copy">© АО «Лискисахар», <span id="year"></span>. Все права защищены.</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ========== ЛОГИКА ЗАКАЗА ==========
+    let currentProduct = '', currentPrice = 0, currentQuantity = 1;
+    const orderModal = document.getElementById('orderModal');
+    const orderProductName = document.getElementById('orderProductName');
+    const quantityValue = document.getElementById('quantityValue');
+    const totalPriceSpan = document.getElementById('totalPrice');
+    const decrementBtn = document.getElementById('decrementBtn');
+    const incrementBtn = document.getElementById('incrementBtn');
+    const orderForm = document.getElementById('orderForm');
+
+    function updateTotal() {
+      totalPriceSpan.textContent = `Итого: ${currentPrice * currentQuantity} ₽`;
+      quantityValue.textContent = currentQuantity;
+    }
+
+    function openOrderModal(product, price) {
+      currentProduct = product; currentPrice = price; currentQuantity = 1;
+      orderProductName.textContent = `${product} — ${price} ₽/кг`;
+      updateTotal();
+      orderModal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.add('hidden');
+      document.body.style.overflow = '';
+      orderForm.reset();
+      currentQuantity = 1;
+    }
+
+    decrementBtn.addEventListener('click', () => { if (currentQuantity > 1) { currentQuantity--; updateTotal(); } });
+    incrementBtn.addEventListener('click', () => { currentQuantity++; updateTotal(); });
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('orderName').value.trim();
+      const email = document.getElementById('orderEmail').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      if (!name || !email || !phone) return alert('Заполните все поля');
+      if (!email.includes('@')) return alert('Введите корректный email');
+      alert(`✅ Заказ оформлен!\n\nТовар: ${currentProduct}\nКоличество: ${currentQuantity} кг\nИтого: ${currentPrice * currentQuantity} ₽\n\n${name}, в течение часа с вами свяжется менеджер.`);
+      closeOrderModal();
+    });
+    document.querySelectorAll('.order-btn').forEach(btn => {
+      btn.addEventListener('click', () => openOrderModal(btn.dataset.product, parseInt(btn.dataset.price)));
+    });
+    orderModal.addEventListener('click', (e) => { if (e.target === orderModal) closeOrderModal(); });
+
+    // ========== СЕРТИФИКАТЫ ==========
+    const certModal = document.getElementById('certModal');
+    const certModalTitle = document.getElementById('certModalTitle');
+    const certModalDesc = document.getElementById('certModalDesc');
+    const certModalImage = document.getElementById('certModalImage');
+
+    const certs = {
+  iso: { 
+    title: 'ISO 22000:2018', 
+    desc: 'Сертификат соответствия системе менеджмента безопасности пищевой продукции. Действителен до 2028 года.',
+    img: 'images/cert-iso.png'     // ← путь к твоему файлу
+  },
+  gost: { 
+    title: 'ГОСТ 33222-2015', 
+    desc: 'Сертификат соответствия на сахар белый. Подтверждает качество продукции высшему сорту.',
+    img: 'images/cert-gost.png'    // ← путь к твоему файлу
+  },
+  haccp: { 
+    title: 'ХАССП', 
+    desc: 'Сертификат системы анализа рисков и критических контрольных точек.',
+    img: 'images/cert-haccp.png'   // ← путь к твоему файлу
+  },
+  organic: { 
+    title: 'Экологический сертификат', 
+    desc: 'Подтверждает экологическую безопасность производства.',
+    img: 'images/cert-organic.jpg' // ← путь к твоему файлу
+  }
+};
+    function openCertModal(certId) {
+  const cert = certs[certId];
+  if (cert) {
+    certModalTitle.textContent = cert.title;
+    certModalDesc.textContent = cert.desc;
+    // Эта строка вставляет изображение:
+    certModalImage.innerHTML = `<img src="${cert.img}" alt="${cert.title}" style="width: 100%; max-width: 280px; border-radius: 16px; margin: 1rem 0;">`;
+    certModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+}
+
+    function closeCertModal() {
+      certModal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('.cert-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const certId = card.getAttribute('data-cert');
+        if (certId) openCertModal(certId);
+      });
+    });
+    certModal.addEventListener('click', (e) => { if (e.target === certModal) closeCertModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeOrderModal(); closeCertModal(); }
+    });
+  </script>
+</body>
+</html>

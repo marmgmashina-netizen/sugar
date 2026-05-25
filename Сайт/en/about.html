@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — JSC Liskisahar</title>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body data-page="about" data-root="../" data-lang="en">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a class="logo" href="index.html">
+          <span class="logo__mark" aria-hidden="true">ЛС</span>
+          <span>Liskisahar</span>
+        </a>
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+          <ul>
+            <li><a href="index.html" data-nav="index">Home</a></li>
+            <li><a href="products.html" data-nav="products">Products</a></li>
+            <li><a href="about.html" data-nav="about">About</a></li>
+            <li><a href="clients.html" data-nav="clients">Clients</a></li>
+            <li><a href="vacancies.html" data-nav="vacancies">Careers</a></li>
+            <li><a href="news.html" data-nav="news">News</a></li>
+            <li><a href="contacts.html" data-nav="contacts">Contacts</a></li>
+          </ul>
+        </nav>
+        <div class="header-actions">
+          <a href="../about.html" class="btn btn--ghost btn--lang" hreflang="ru">RU</a>
+          <button type="button" class="btn btn--primary js-open-feedback">Feedback</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="section section--alt">
+        <div class="container">
+          <h1 class="section__title">About the plant</h1>
+
+          <article style="max-width: 52rem">
+            <h2 class="section__title" style="font-size: 1.25rem">History and role</h2>
+            <p>
+              Joint Stock Company Liskisahar is located in Liski, Voronezh Oblast, and has long ranked among the notable
+              sugar beet processors in Russia’s Black Earth region. The plant was commissioned in <strong>1965</strong>,
+              alongside rapid expansion of regional beet farming; it anchored the “field — processing — finished goods”
+              chain and accelerated sugar deliveries to consumers and other agri-food sectors.
+            </p>
+            <p>
+              For decades the mill consumed seasonal beet from Voronezh Oblast and neighbouring areas. Local teams of
+              technologists, engineers, operators, and lab specialists matured on site. That continuity helped maintain
+              white sugar and co-product quality even when lines ran near capacity during the campaign.
+            </p>
+            <p>
+              After the Soviet era Liskisahar upgraded equipment and logistics while remaining an employer and taxpayer
+              for the municipality. Today it continues crystal sugar and related output, partnering with confectionery
+              plants, DCs, and retail chains. Strategic priorities remain environmentally disciplined operations and process
+              rigour as markets demand stronger traceability and food safety evidence.
+            </p>
+          </article>
+
+          <div class="grid-3" style="margin-top: 2rem">
+            <article class="card">
+              <div class="feature-num">500k t</div>
+              <h3>Sugar per year</h3>
+              <p>Illustrative annual throughput indicator for campaign processing.</p>
+            </article>
+            <article class="card">
+              <div class="feature-num">1200</div>
+              <h3>Employees</h3>
+              <p>The workforce sustains continuous operations and equipment care.</p>
+            </article>
+            <article class="card">
+              <div class="feature-num">1965</div>
+              <h3>Founded</h3>
+              <p>Industrial start-up of the Liski sugar plant.</p>
+            </article>
+          </div>
+
+          <figure style="margin-top: 2.5rem">
+            <div class="placeholder-img" role="img" aria-label="Shop floor">Shop photo (placeholder)</div>
+            <figcaption class="meta" style="margin-top: 0.5rem">Processing area — illustrative image.</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="site-footer__grid">
+          <div>
+            <h3>Quick links</h3>
+            <ul>
+              <li><a href="products.html">Products</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="vacancies.html">Careers</a></li>
+              <li><a href="news.html">News</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contacts</h3>
+            <p>
+              1 Zavodskaya St., Liski<br />
+              <a href="tel:+74739100000">+7 (47391) 0-00-00</a><br />
+              <a href="mailto:info@liskisahar.example">info@liskisahar.example</a>
+            </p>
+          </div>
+        </div>
+        <p class="footer-copy">© JSC Liskisahar, <span id="year"></span>. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="../js/script.js"></script>
+  </body>
+</html>
